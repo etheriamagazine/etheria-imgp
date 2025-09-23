@@ -3,24 +3,24 @@
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
-app = 'etheria-imgp'
-primary_region = 'fra'
+app = "etheria-imgp"
+primary_region = "fra"
 
 [build]
 
 [env]
-  REDIS_ADDRR = 'fly-etheria-imgp-redis.upstash.io:6379'
-  IMGPROXY_TTL = '31536000'
+  REDIS_ADDRR = "fly-etheria-imgp-redis.upstash.io:6379"
+  IMGPROXY_TTL = "31536000"
 
 [http_service]
   internal_port = 8081
   force_https = true
-  auto_stop_machines = 'suspend'
+  auto_stop_machines = "suspend"
   auto_start_machines = true
   min_machines_running = 0
-  processes = ['app']
+  processes = ["app"]
 
 [[vm]]
-  memory = '1gb'
-  cpu_kind = 'shared'
+  memory = "1gb"
+  cpu_kind = "shared"
   cpus = 1
