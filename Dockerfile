@@ -1,8 +1,8 @@
 # Dockerfile
 # 
-# To run two programs inside a container (Caddy + Imgproxy), we will base our final image
-# in Ubuntu LTS and provide custom entrypoint script to launch bot programs. Dependencies for
-# imgproxy are installed as required.
+# To run two programs inside a container (Caddy + Imgproxy), we will build the final image
+# on Ubuntu LTS and provide custom entrypoint script to launch both programs.
+# Dependencies for imgproxy are installed as required.
 
 
 # ==================================================================================================
@@ -15,7 +15,7 @@ RUN git clone https://github.com/imgproxy/imgproxy.git .
 RUN bash -c 'go build -v -ldflags "-s -w" -o /opt/imgproxy/bin/imgproxy'
 
 # ==================================================================================================
-# custom caddy build
+# custom caddy build with souin plugin and go-redis storage plugins
 
 FROM caddy:2.10.2-builder-alpine
 
@@ -26,8 +26,7 @@ RUN xcaddy build \
 # ==================================================================================================
 # Final image
 
-
-# ubuntu:noble => 24.04 LTS
+# 24.04 LTS
 FROM ubuntu:noble
 
 # install required imgproxy dependencies
