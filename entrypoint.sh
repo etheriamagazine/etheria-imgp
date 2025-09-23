@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# wrapper script to start both imgproxy and caddy on the same container
+# Wrapper script to start both imgproxy and caddy on the same container
 
-# start imgproxy in background
+# Start imgproxy in background
 imgproxy &
 
-# start caddy
+# Start caddy also in background
 caddy run --config /etc/caddy/Caddyfile --adapter caddyfile &
 
 # Wait for any process to exit
