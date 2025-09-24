@@ -5,8 +5,8 @@
 # Dependencies for imgproxy are installed as required.
 
 
-# ==================================================================================================
-# imgproxy build
+# =============================================================================
+# Imgproxy build
 
 FROM darthsim/imgproxy-base:latest
 
@@ -14,22 +14,23 @@ RUN git clone https://github.com/imgproxy/imgproxy.git .
 
 RUN bash -c 'go build -v -ldflags "-s -w" -o /opt/imgproxy/bin/imgproxy'
 
-# ==================================================================================================
-# custom caddy build with souin plugin and go-redis storage plugins
+# =============================================================================
+# Custom caddy build with souin plugin and go-redis storage plugins
 
 FROM caddy:2.10.2-builder-alpine
 
 RUN xcaddy build \
     --with github.com/darkweak/souin/plugins/caddy \
+    --with github.com/darkweak/storages/nuts/caddy \
     --with github.com/darkweak/storages/go-redis/caddy
 
-# ==================================================================================================
+# =============================================================================
 # Final image
 
 # 24.04 LTS
 FROM ubuntu:noble
 
-# install required imgproxy dependencies
+# Install required imgproxy dependencies
 RUN apt-get update \
   && apt-get upgrade -y \
   && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -48,16 +49,16 @@ RUN apt-get update \
   && rm -rf /etc/fonts/conf.d/10-sub-pixel-rgb.conf /etc/fonts/conf.d/11-lcdfilter-default.conf
 
 
-# copy imgproxy binaries
+# Copy imgproxy 
 COPY --from=0 /opt/imgproxy/bin/imgproxy /opt/imgproxy/bin/
 COPY --from=0 /opt/imgproxy/lib /opt/imgproxy/lib
 RUN ln -s /opt/imgproxy/bin/imgproxy /usr/local/bin/imgproxy
 
-# copy caddy binary and config file
+# Copy caddy files
 COPY --from=1 /usr/bin/caddy /usr/local/bin/caddy
 COPY Caddyfile /etc/caddy/Caddyfile
 
-# wrapper script to launch two processes
+# Copy entrypoint 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 
 ENTRYPOINT ["entrypoint.sh"]

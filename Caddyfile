@@ -5,7 +5,7 @@
 # https://docs.souin.io/docs/middlewares/caddy/#complex-configuration
 # https://github.com/darkweak/storages/blob/main/redis/caddy/Caddyfile
 {
-	# fly.io uses it's own TLS endpoint!
+	# Fly.io uses it's own TLS!
 	auto_https off
 
 	# global cache directive 
@@ -16,15 +16,11 @@
 			# souin
 		}
 
-		# redis storage 
-		# See https://docs.souin.io/docs/storages/go-redis/#configuration
-		redis {
+		# Use a Fly.io volume for storing a nutsdb cache per VM. No plans to
+		# replicate among volumes.
+		nuts {
 			configuration {
-				Addrs {$REDIS_ADDRR}
-				Username {$REDIS_USERNAME}
-				Password {$REDIS_PASSWORD}
-				PoolSize 1000
-				ClientName souin-redis
+				Dir /data/nutsdb
 			}
 		}
 	}
@@ -33,8 +29,8 @@
 :8081 {
 	cache {
 		# default cache ttl,
-		# Please note that proxied responses (like imgproxy) will use Cache-Control 
-		# ttl value as per RFC, not this default value. 
+		# Note that proxied responses (like imgproxy) will use Cache-Control's 'ttl value 
+		# as per RFC, not this default value. 
 		# See IMGPROXY_TTL in https://docs.imgproxy.net/configuration/options#server
 		ttl 30s
 
