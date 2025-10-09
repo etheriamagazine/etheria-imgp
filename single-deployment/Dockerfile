@@ -21,6 +21,7 @@ FROM caddy:2.10.2-builder-alpine
 
 RUN xcaddy build \
     --with github.com/darkweak/souin/plugins/caddy \
+    --with github.com/darkweak/storages/badger/caddy  \   
     --with github.com/darkweak/storages/nuts/caddy \
     --with github.com/darkweak/storages/go-redis/caddy
 
