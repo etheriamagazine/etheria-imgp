@@ -4,7 +4,6 @@
 # on Ubuntu LTS and provide custom entrypoint script to launch both programs.
 # Dependencies for imgproxy are installed as required.
 
-
 FROM caddy:2.10.2-builder-alpine AS builder
 
 RUN xcaddy build \

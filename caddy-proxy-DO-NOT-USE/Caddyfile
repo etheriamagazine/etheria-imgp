@@ -1,0 +1,54 @@
+# Caddy configuration.
+# Some docs
+#   https://caddyserver.com/docs/caddyfile/directives#sorting-algorithm
+#   https://caddyserver.com/docs/caddyfile/matchers#expression
+#   https://docs.souin.io/docs/middlewares/caddy/#complex-configuration
+#   https://github.com/darkweak/storages/blob/main/redis/caddy/Caddyfile
+{
+	# Fly.io uses it's own TLS
+	auto_https off
+
+	# Global cache directive 
+	cache {
+		nuts {
+			configuration {
+				Dir /persistent_data/nutsdb
+			}
+		}
+
+		# badger {
+		# 	configuration {
+		# 		Dir /data/badger
+		# 		ValueDir /data/badger
+		# 	}
+		# }
+
+		# Redis storage 
+		# See https://docs.souin.io/docs/storages/go-redis/#configuration
+		# redis {
+		# 	configuration {
+		# 		Addrs {$REDIS_ADDRR}
+		# 		Username {$REDIS_USERNAME}
+		# 		Password {$REDIS_PASSWORD}
+		# 		PoolSize 50
+		# 		ClientName souin-redis
+		# 	}
+		# }
+	}
+}
+
+:8080 {
+	cache {
+		# Default cached ttl,
+		# Please note: proxied responses from imgproxy will use the value in Cache-Control header
+		# See IMGPROXY_TTL in https://docs.imgproxy.net/configuration/options#server
+		ttl 300s
+
+		allowed_http_verbs GET
+
+		mode bypass_request
+	}
+
+	# Reverse proxy to imgproxy server
+	reverse_proxy {$IMGPROXY_ADDRR}
+}
